@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Feijoada Premium — Cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f1ede6;
+    --gold: #a67c2e;
+    --gold-light: #d4b07a;
+    --muted: #5c544c;
+    --line: rgba(13,13,13,0.18);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-weight: 300; min-height: 100vh; overflow-x: hidden; }
+
+  /* ── HERO ── */
+  .hero { background: var(--ink); color: var(--paper); min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 60px 32px 80px; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 40% at 50% 30%, rgba(184,151,90,0.08) 0%, transparent 70%), repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.02) 80px), repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.02) 80px); pointer-events: none; }
+  .hero-ornament { width: 1px; height: 60px; background: linear-gradient(to bottom, transparent, var(--gold)); margin-bottom: 32px; animation: fadeDown 1.2s ease forwards; opacity: 0; }
+  .hero-label { font-weight: 200; font-size: 10px; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; animation: fadeUp 1s 0.3s ease forwards; opacity: 0; }
+  .hero-title { font-family: var(--font-display); font-weight: 300; font-size: clamp(52px, 14vw, 88px); line-height: 0.92; text-align: center; letter-spacing: -0.01em; animation: fadeUp 1s 0.5s ease forwards; opacity: 0; }
+  .hero-title em { font-style: italic; color: var(--gold-light); }
+  .hero-subtitle { font-weight: 200; font-size: 10px; letter-spacing: 0.6em; text-transform: uppercase; color: var(--muted); margin-top: 24px; animation: fadeUp 1s 0.7s ease forwards; opacity: 0; }
+  .hero-divider { display: flex; align-items: center; gap: 16px; margin: 40px 0; width: 100%; max-width: 280px; animation: fadeUp 1s 0.9s ease forwards; opacity: 0; }
+  .hero-divider span { flex: 1; height: 1px; background: rgba(245,242,236,0.15); }
+  .hero-divider i { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+  .hero-scroll { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; animation: fadeUp 1s 1.2s ease forwards; opacity: 0; cursor: pointer; }
+  .hero-scroll span { font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--muted); font-weight: 300; }
+  .hero-scroll-line { width: 1px; height: 32px; background: linear-gradient(to bottom, var(--gold), transparent); animation: pulse 2s 2s infinite; }
+
+  /* ── NAV ── */
+  .nav { position: sticky; top: 0; z-index: 100; background: rgba(245,242,236,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-inner { display: flex; gap: 0; min-width: max-content; margin: 0 auto; max-width: 640px; }
+  .nav-btn { background: none; border: none; padding: 18px 13px; font-family: var(--font-body); font-size: 9px; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); cursor: pointer; position: relative; transition: color 0.3s; white-space: nowrap; }
+  .nav-btn::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 0; height: 1px; background: var(--gold); transition: width 0.3s; }
+  .nav-btn.active { color: var(--ink); }
+  .nav-btn.active::after { width: calc(100% - 26px); }
+
+  /* ── LAYOUT ── */
+  .content { max-width: 640px; margin: 0 auto; }
+  .section { padding: 52px 24px 32px; display: none; }
+  .section.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .section-header { text-align: center; margin-bottom: 40px; }
+  .section-eyebrow { font-size: 9px; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); font-weight: 400; margin-bottom: 12px; }
+  .section-title { font-family: var(--font-display); font-size: clamp(32px, 9vw, 48px); font-weight: 300; line-height: 1; letter-spacing: -0.01em; }
+  .section-title em { font-style: italic; }
+  .section-rule { display: flex; align-items: center; gap: 12px; margin: 16px auto 0; max-width: 140px; }
+  .section-rule span { flex: 1; height: 1px; background: var(--line); }
+  .section-rule i { width: 3px; height: 3px; background: var(--gold); transform: rotate(45deg); }
+
+  /* ── FEIJOADA PREMIUM GRID (tamanhos) ── */
+  .fp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+  .fp-item { background: var(--paper); padding: 22px 18px; }
+  .fp-item.dark { background: var(--ink); }
+  .fp-size { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin-bottom: 6px; }
+  .fp-item.dark .fp-size { color: rgba(245,242,236,0.35); }
+  .fp-name { font-family: var(--font-display); font-size: 19px; font-weight: 400; line-height: 1.1; margin-bottom: 12px; }
+  .fp-item.dark .fp-name { color: var(--paper); }
+  .fp-price { font-family: var(--font-display); font-size: 24px; font-weight: 400; color: var(--gold); }
+  .fp-price span { font-size: 11px; font-family: var(--font-body); font-weight: 300; color: var(--muted); }
+  .fp-item.dark .fp-price { color: var(--gold-light); }
+  .fp-item.dark .fp-price span { color: rgba(245,242,236,0.35); }
+
+  /* ── INFO BOX ── */
+  .info-box { border: 1px solid var(--line); padding: 16px 18px; margin: 16px 0; font-size: 11px; color: var(--muted); line-height: 1.7; text-align: center; font-style: italic; }
+
+  /* ── DISH ROW ── */
+  .dish-list { display: flex; flex-direction: column; }
+  .dish { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .dish:first-child { border-top: 1px solid var(--line); }
+  .dish-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .dish-info { flex: 1; }
+  .dish-name { font-family: var(--font-display); font-size: 21px; font-weight: 400; line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 4px; }
+  .dish-desc { font-size: 11px; color: var(--muted); line-height: 1.7; font-weight: 300; }
+  .dish-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .dish-price { font-family: var(--font-display); font-size: 20px; font-weight: 400; white-space: nowrap; }
+  .dish-price span { font-size: 11px; color: var(--muted); font-family: var(--font-body); font-weight: 300; margin-right: 1px; }
+
+  /* ── FEATURE DISH ── */
+  .dish-feature { background: var(--ink); color: var(--paper); margin: 0 -24px; padding: 24px 24px; }
+  .dish-feature .dish-name { color: var(--paper); }
+  .dish-feature .dish-desc { color: rgba(245,242,236,0.5); }
+  .dish-feature .dish-price { color: var(--gold-light); }
+  .dish-feature .dish-price span { color: rgba(245,242,236,0.4); }
+
+  /* ── CHOICES BOX ── */
+  .choices-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); margin-top: 2px; }
+  .choice-box { padding: 18px 16px; }
+  .choice-box.light { background: var(--paper); }
+  .choice-box.dark { background: var(--ink); }
+  .choice-title { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; margin-bottom: 12px; }
+  .choice-box.light .choice-title { color: var(--ink); }
+  .choice-box.dark .choice-title { color: var(--paper); }
+  .choice-list { list-style: none; }
+  .choice-list li { padding: 3px 0; font-size: 11px; font-weight: 300; }
+  .choice-list li::before { content: '—'; margin-right: 8px; color: var(--gold); }
+  .choice-box.light .choice-list li { color: var(--muted); }
+  .choice-box.dark .choice-list li { color: rgba(245,242,236,0.5); }
+
+  /* ════════════════════════════════════════
+     FEIJOADA GOURMET — BUILDER INTERATIVO
+  ════════════════════════════════════════ */
+
+  /* Divisor de seção */
+  .gourmet-divider {
+    display: flex; align-items: center; gap: 16px;
+    margin: 36px 0 28px;
+  }
+  .gourmet-divider span { flex: 1; height: 1px; background: var(--line); }
+  .gourmet-divider-label {
+    font-size: 8px; letter-spacing: 0.5em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500; white-space: nowrap;
+    padding: 0 4px;
+  }
+
+  /* Seletor de tamanho base */
+  .size-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 28px; }
+
+  .size-card {
+    border: 1px solid var(--line); padding: 16px 14px; cursor: pointer;
+    transition: all 0.25s; position: relative; background: var(--paper);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .size-card.selected {
+    border-color: var(--gold); background: var(--ink);
+  }
+  .size-card-tag {
+    font-size: 7px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--muted); font-weight: 400; margin-bottom: 5px;
+  }
+  .size-card.selected .size-card-tag { color: rgba(245,242,236,0.4); }
+  .size-card-name {
+    font-family: var(--font-display); font-size: 17px; font-weight: 400;
+    line-height: 1.1; margin-bottom: 8px;
+  }
+  .size-card.selected .size-card-name { color: var(--paper); }
+  .size-card-price {
+    font-family: var(--font-display); font-size: 20px; font-weight: 400; color: var(--gold);
+  }
+  .size-card.selected .size-card-price { color: var(--gold-light); }
+  .size-card-price small { font-size: 10px; font-family: var(--font-body); font-weight: 300; color: var(--muted); }
+  .size-card.selected .size-card-price small { color: rgba(245,242,236,0.35); }
+  .size-card-check {
+    position: absolute; top: 10px; right: 10px;
+    width: 18px; height: 18px; border: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .size-card.selected .size-card-check { background: var(--gold); border-color: var(--gold); }
+  .size-card-check svg { width: 9px; height: 9px; stroke: var(--paper); fill: none; stroke-width: 2; opacity: 0; transition: opacity 0.2s; }
+  .size-card.selected .size-card-check svg { opacity: 1; }
+
+  /* Label de etapa */
+  .step-label {
+    font-size: 9px; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--ink); font-weight: 500; margin-bottom: 14px;
+  }
+  .step-label em { color: var(--gold); font-style: normal; }
+
+  /* Itens gourmet toggle */
+  .gourmet-items { display: flex; flex-direction: column; gap: 1px; background: var(--line); margin-bottom: 4px; }
+
+  .gourmet-item {
+    background: var(--paper); padding: 16px 18px;
+    display: flex; align-items: center; gap: 14px;
+    cursor: pointer; transition: background 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+  .gourmet-item.checked { background: var(--ink); }
+
+  .gourmet-item-check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    border: 1px solid var(--line); display: flex;
+    align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .gourmet-item.checked .gourmet-item-check { background: var(--gold); border-color: var(--gold); }
+  .gourmet-item-check svg { width: 10px; height: 10px; stroke: var(--paper); fill: none; stroke-width: 2.5; opacity: 0; transition: opacity 0.2s; transform: scale(0.7); transition: opacity 0.2s, transform 0.2s; }
+  .gourmet-item.checked .gourmet-item-check svg { opacity: 1; transform: scale(1); }
+
+  .gourmet-item-info { flex: 1; }
+  .gourmet-item-name { font-family: var(--font-display); font-size: 19px; font-weight: 400; line-height: 1.1; }
+  .gourmet-item.checked .gourmet-item-name { color: var(--paper); }
+  .gourmet-item-note { font-size: 10px; color: var(--muted); font-weight: 300; margin-top: 2px; }
+  .gourmet-item.checked .gourmet-item-note { color: rgba(245,242,236,0.4); }
+
+  .gourmet-item-price {
+    font-family: var(--font-display); font-size: 17px; font-weight: 400;
+    color: var(--muted); white-space: nowrap; flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  .gourmet-item.checked .gourmet-item-price { color: var(--gold-light); }
+  .gourmet-item-price small { font-size: 9px; font-family: var(--font-body); font-weight: 300; }
+
+  /* Resumo / Total flutuante */
+  .gourmet-total {
+    position: sticky; bottom: 16px; z-index: 50;
+    background: var(--ink); color: var(--paper);
+    margin: 20px -24px 0; padding: 18px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    transform: translateY(20px); opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s;
+  }
+  .gourmet-total.visible { transform: translateY(0); opacity: 1; }
+  .gourmet-total-label { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: rgba(245,242,236,0.5); font-weight: 400; margin-bottom: 3px; }
+  .gourmet-total-items { font-size: 10px; color: rgba(245,242,236,0.35); font-weight: 300; line-height: 1.5; }
+  .gourmet-total-price { font-family: var(--font-display); font-size: 32px; font-weight: 300; color: var(--gold-light); white-space: nowrap; }
+  .gourmet-total-price small { font-size: 13px; font-family: var(--font-body); font-weight: 300; color: rgba(245,242,236,0.4); margin-right: 2px; }
+
+  /* Nota sem seleção */
+  .gourmet-hint { font-size: 10px; color: var(--muted); text-align: center; padding: 20px 0; font-style: italic; }
+
+  /* ── LOADER ── */
+  .loader { position: fixed; inset: 0; background: var(--ink); z-index: 999; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 24px; transition: opacity 0.6s, visibility 0.6s; }
+  .loader.gone { opacity: 0; visibility: hidden; }
+  .loader-word { font-family: var(--font-display); font-size: 32px; font-weight: 300; color: var(--paper); letter-spacing: 0.05em; }
+  .loader-word em { color: var(--gold); font-style: italic; }
+  .loader-bar { width: 120px; height: 1px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+  .loader-bar::after { content: ''; position: absolute; left: -100%; top: 0; width: 100%; height: 100%; background: var(--gold); animation: loaderSlide 1.2s ease forwards; }
+
+  /* ── FOOTER ── */
+  .footer { text-align: center; padding: 48px 24px 64px; border-top: 1px solid var(--line); margin-top: 16px; }
+  .footer-logo { font-family: var(--font-display); font-size: 28px; font-weight: 300; letter-spacing: 0.02em; margin-bottom: 8px; }
+  .footer-logo em { font-style: italic; color: var(--gold); }
+  .footer-note { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── TOAST ── */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px); background: var(--gold); color: var(--ink); font-size: 11px; letter-spacing: 0.08em; padding: 12px 24px; z-index: 200; transition: transform 0.4s cubic-bezier(0.4,0,0.2,1); white-space: nowrap; max-width: 90vw; text-align: center; font-weight: 500; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes loaderSlide { to { left: 0; } }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader" id="loader">
+  <div class="loader-word">Fei<em>joada</em> Premium</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-label">Cardápio da Casa</div>
+  <h1 class="hero-title">Fei<em>joada</em><br>Premium</h1>
+  <p class="hero-subtitle">Tradição &amp; Sabor</p>
+  <div class="hero-divider"><span></span><i></i><span></span></div>
+  <div class="hero-scroll" onclick="scrollToMenu()">
+    <span>Ver Cardápio</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- Nav -->
+<nav class="nav" id="menu-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-section="feijoada">Feijoada</button>
+    <button class="nav-btn" data-section="executivos">Executivos</button>
+    <button class="nav-btn" data-section="entradas">Entradas</button>
+    <button class="nav-btn" data-section="sobremesas">Sobremesas</button>
+  </div>
+</nav>
+
+<!-- Content -->
+<main class="content" id="content">
+
+  <!-- ══ FEIJOADA ══ -->
+  <section class="section active" id="feijoada">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">A Estrela da Casa</p>
+      <h2 class="section-title">Fei<em>joada</em> Premium</h2>
+      <div class="section-rule"><span></span><i></i><span></span></div>
+    </div>
+
+    <!-- Tamanhos tradicionais -->
+    <div id="list-feijoada"></div>
+    <div class="info-box reveal">Acompanha arroz, torresmo, couve, laranja e a farofa da chef.</div>
+
+    <!-- Separador Gourmet -->
+    <div class="gourmet-divider reveal">
+      <span></span>
+      <div class="gourmet-divider-label">Monte sua Feijoada Gourmet</div>
+      <span></span>
+    </div>
+
+    <!-- Builder Gourmet -->
+    <div id="gourmet-builder" class="reveal"></div>
+  </section>
+
+  <!-- ══ ALMOÇOS EXECUTIVOS ══ -->
+  <section class="section" id="executivos">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">De Segunda a Sexta</p>
+      <h2 class="section-title"><em>Almoços</em> Executivos</h2>
+      <div class="section-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="dish-list" id="list-executivos"></div>
+    <div id="exec-choices" class="reveal"></div>
+  </section>
+
+  <!-- ══ ENTRADAS ══ -->
+  <section class="section" id="entradas">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Para Começar</p>
+      <h2 class="section-title"><em>Entradas</em></h2>
+      <div class="section-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="dish-list" id="list-entradas"></div>
+  </section>
+
+  <!-- ══ OMELETE ══ -->
+  <section class="section" id="omelete">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Clássicos Recheados</p>
+      <h2 class="section-title"><em>Omelete</em></h2>
+      <div class="section-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="dish-list" id="list-omelete"></div>
+    <div class="info-box reveal">Acompanha arroz, feijão e salada.</div>
+  </section>
+
+  <!-- ══ SOBREMESAS ══ -->
+  <section class="section" id="sobremesas">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Para Finalizar</p>
+      <h2 class="section-title"><em>Sobremesas</em></h2>
+      <div class="section-rule"><span></span><i></i><span></span></div>
+    </div>
+    <div class="dish-list" id="list-sobremesas"></div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-logo">Fei<em>joada</em> Premium</div>
+  <p class="footer-note">Sabor que une &nbsp;·&nbsp; Tradição em cada prato</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ════════════════════════════════════
+   DADOS DO CARDÁPIO
+════════════════════════════════════ */
+const MENU = {
+
+  /* Tamanhos base — preços exatos do cardápio */
+  feijoada: [
+    { size: "Mini · 350g",       name: "Feijoada Premium", price: "29,90", dark: false },
+    { size: "1 Pessoa · 500g",   name: "Feijoada Premium", price: "42,90", dark: true  },
+    { size: "2 Pessoas · 750g",  name: "Feijoada Premium", price: "64,90", dark: false },
+    { size: "3 Pessoas · 1000g", name: "Feijoada Premium", price: "85,90", dark: true  }
+  ],
+
+  /* Tamanhos Gourmet — base + itens à escolha */
+  gourmtSizes: [
+    { id: "mini",   tag: "Mini · 350g",       name: "Base Gourmet", base: 34.90 },
+    { id: "solo",   tag: "1 Pessoa · 500g",   name: "Base Gourmet", base: 49.90 },
+    { id: "dupla",  tag: "2 Pessoas · 750g",  name: "Base Gourmet", base: 74.90 },
+    { id: "trio",   tag: "3 Pessoas · 1000g", name: "Base Gourmet", base: 98.90 }
+  ],
+
+  /* Itens à escolha do cliente — cada um tem seu adicional */
+  gourmtItems: [
+    { id: "calabresa", name: "Calabresa Artesanal",   note: "Defumada lentamente, levemente apimentada",   extra: 0,     included: true  },
+    { id: "charque",   name: "Charque",               note: "Carne-de-sol curada, sabor intenso",          extra: 0,     included: true  },
+    { id: "paio",      name: "Paio",                  note: "Embutido suíno defumado ao forno",            extra: 0,     included: true  },
+    { id: "costelinha",name: "Costelinha Suína",       note: "Assada até soltar do osso",                  extra: 5.00,  included: false },
+    { id: "rabosui",   name: "Rabo de Porco",          note: "Corte especial, gelatinosidade única",        extra: 5.00,  included: false },
+    { id: "pe",        name: "Pé de Porco",            note: "Cozido ao ponto, textura macia",              extra: 4.00,  included: false },
+    { id: "orelha",    name: "Orelha de Porco",        note: "Crocância no finalzinho",                    extra: 4.00,  included: false },
+    { id: "linguica",  name: "Linguiça de Pernil",     note: "Receita da casa, alho e ervas",               extra: 6.00,  included: false },
+    { id: "bacon",     name: "Barriga Defumada",        note: "Bacon premium em cubos generosos",            extra: 6.00,  included: false },
+    { id: "carnesol",  name: "Carne de Sol",           note: "Nordestina, puxada na manteiga de garrafa",   extra: 8.00,  included: false }
+  ],
+
+  executivos: [
+    { name: "Carne de Sol Puxada na Manteiga de Garrafa", desc: "Arroz, feijão, fritas e vinagrete.",                         price: "32,90" },
+    { name: "Bife a Cavalo",                              desc: "Arroz, feijão, um ovo frito, fritas e vinagrete.",            price: "28,90" },
+    { name: "Filé de Frango na Chapa",                    desc: "Arroz, feijão, fritas e vinagrete.",                         price: "27,90" },
+    { name: "Estrogonofe de Frango",                      desc: "Arroz, batata palha e salada.",                              price: "28,90" },
+    { name: "Parmegiana de Frango",                       desc: "Macarrão ao molho da casa ou arroz e fritas.",               price: "27,90" },
+    { name: "Parmegiana de Carne",                        desc: "Macarrão ao molho da casa ou arroz e fritas.",               price: "29,90" },
+    { name: "Filé de Peixe",                              desc: "Empanado na farinha panko e frito. Arroz, pirão e vinagrete.", price: "29,90" },
+    { name: "Lasanha de Frango",                          desc: "",                                                            price: "30,50" },
+    { name: "Lasanha de Carne",                           desc: "",                                                            price: "33,50" }
+  ],
+
+  execArroz:  ["Arroz Branco", "Arroz Brasileirinho (temperado)"],
+  execFeijao: ["Feijão Pernambucano", "Feijão Macassar", "Feijão Tropeiro", "Feijão Preto"],
+
+  entradas: [
+    { name: "Caldinho de Feijoada",   price: "11,90" },
+    { name: "Caldinho de Peixe",      price: "11,90" },
+    { name: "Caldinho de Dobradinha", price: "11,90" },
+    { name: "Caldinho de Camarão",    price: "15,90" },
+    { name: "Sarapatel Suíno",        price: "15,90" },
+    { name: "Ensopado de Surumarão",  price: "15,90" }
+  ],
+
+  omelete: [
+    { name: "Frango com Catupiry",         price: "26,90", feature: true  },
+    { name: "Atum com Legumes",            price: "28,00", feature: false },
+    { name: "Costela Desfiada",            price: "34,90", feature: false },
+    { name: "Charque Desfiada com Queijo", price: "35,90", feature: false },
+    { name: "Camarão",                     price: "35,90", feature: false }
+  ],
+
+  sobremesas: [
+    { name: "Pudim de Leite", price: "9,99", feature: true }
+  ]
+};
+
+/* ════════════════════════════════════
+   ESTADO GOURMET
+════════════════════════════════════ */
+let gState = {
+  sizeId: null,
+  checked: new Set(MENU.gourmtItems.filter(i => i.included).map(i => i.id))
+};
+
+/* ════════════════════════════════════
+   BUILDERS — HTML ESTÁTICO
+════════════════════════════════════ */
+function buildFeijoadaGrid(items) {
+  return '<div class="fp-grid reveal">' +
+    items.map(item => `
+      <div class="fp-item ${item.dark ? 'dark' : ''}">
+        <div class="fp-size">${item.size}</div>
+        <div class="fp-name">${item.name}</div>
+        <div class="fp-price"><span>R$ </span>${item.price}</div>
+      </div>`).join('') + '</div>';
+}
+
+function buildGourmetBuilder() {
+  const svgCheck = `<svg viewBox="0 0 10 8"><polyline points="1,4 4,7 9,1"/></svg>`;
+
+  /* Etapa 1: tamanho */
+  let html = `<div class="step-label">01 &nbsp;<em>—</em>&nbsp; Escolha o tamanho</div>`;
+  html += `<div class="size-grid">`;
+  MENU.gourmtSizes.forEach(s => {
+    html += `
+    <div class="size-card" data-size="${s.id}" onclick="selectSize('${s.id}')">
+      <div class="size-card-check">${svgCheck}</div>
+      <div class="size-card-tag">${s.tag}</div>
+      <div class="size-card-name">${s.name}</div>
+      <div class="size-card-price"><small>R$ </small>${s.base.toFixed(2).replace('.',',')}</div>
+    </div>`;
+  });
+  html += `</div>`;
+
+  /* Etapa 2: itens */
+  html += `<div class="step-label" style="margin-top:8px">02 &nbsp;<em>—</em>&nbsp; Monte sua feijoada</div>`;
+
+  /* Itens inclusos */
+  html += `<p style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:400">Inclusos na base</p>`;
+  html += `<div class="gourmet-items" id="gi-included">`;
+  MENU.gourmtItems.filter(i => i.included).forEach(item => {
+    const chk = gState.checked.has(item.id);
+    html += buildGourmetItem(item, chk, svgCheck);
+  });
+  html += `</div>`;
+
+  /* Itens adicionais */
+  html += `<p style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--muted);margin:20px 0 10px;font-weight:400">Adicionais</p>`;
+  html += `<div class="gourmet-items" id="gi-extras">`;
+  MENU.gourmtItems.filter(i => !i.included).forEach(item => {
+    html += buildGourmetItem(item, false, svgCheck);
+  });
+  html += `</div>`;
+
+  /* Barra de total */
+  html += `
+  <div class="gourmet-total" id="gourmet-total">
+    <div>
+      <div class="gourmet-total-label">Total estimado</div>
+      <div class="gourmet-total-items" id="gt-items">—</div>
+    </div>
+    <div class="gourmet-total-price"><small>R$</small><span id="gt-price">0,00</span></div>
+  </div>`;
+
+  html += `<div class="gourmet-hint" id="gourmet-hint">Selecione um tamanho para calcular o total</div>`;
+
+  return html;
+}
+
+function buildGourmetItem(item, checked, svgCheck) {
+  const extra = item.extra > 0
+    ? `+R$ ${item.extra.toFixed(2).replace('.',',')}`
+    : `incluso`;
+  return `
+  <div class="gourmet-item ${checked ? 'checked' : ''}" data-item="${item.id}" onclick="toggleItem('${item.id}')">
+    <div class="gourmet-item-check">${svgCheck}</div>
+    <div class="gourmet-item-info">
+      <div class="gourmet-item-name">${item.name}</div>
+      <div class="gourmet-item-note">${item.note}</div>
+    </div>
+    <div class="gourmet-item-price"><small>${item.extra > 0 ? '+R$ ' : ''}</small>${item.extra > 0 ? item.extra.toFixed(2).replace('.',',') : 'incluso'}</div>
+  </div>`;
+}
+
+function buildExecutivo(item, idx) {
+  return `
+  <div class="dish reveal" style="transition-delay:${idx * 0.05}s">
+    <div class="dish-inner">
+      <div class="dish-info">
+        <div class="dish-name">${item.name}</div>
+        ${item.desc ? `<div class="dish-desc">${item.desc}</div>` : ''}
+      </div>
+      <div class="dish-right">
+        <div class="dish-price"><span>R$ </span>${item.price}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function buildEntrada(item, idx) {
+  return `
+  <div class="dish reveal" style="transition-delay:${idx * 0.05}s">
+    <div class="dish-inner">
+      <div class="dish-name" style="font-size:19px">${item.name}</div>
+      <div class="dish-price"><span>R$ </span>${item.price}</div>
+    </div>
+  </div>`;
+}
+
+function buildOmelete(item, idx) {
+  return `
+  <div class="dish ${item.feature ? 'dish-feature' : ''} reveal" style="transition-delay:${idx * 0.05}s">
+    <div class="dish-inner">
+      <div class="dish-name">${item.name}</div>
+      <div class="dish-price"><span>R$ </span>${item.price}</div>
+    </div>
+  </div>`;
+}
+
+function buildChoices() {
+  return `
+  <div class="info-box reveal" style="font-style: normal;">
+    Nossos acompanhamentos são preparados diariamente com ingredientes frescos e selecionados.
+    <br><br>
+    <strong>Feijão:</strong> consulte a disponibilidade do dia.
+    <br>
+    <strong>Arroz:</strong> opções variam conforme o preparo diário da casa.
+  </div>`;
+}
+
+/* ════════════════════════════════════
+   POPULATE
+════════════════════════════════════ */
+function populate() {
+  document.getElementById('list-feijoada').innerHTML   = buildFeijoadaGrid(MENU.feijoada);
+  document.getElementById('gourmet-builder').innerHTML = buildGourmetBuilder();
+  document.getElementById('list-executivos').innerHTML = MENU.executivos.map(buildExecutivo).join('');
+  document.getElementById('exec-choices').innerHTML    = buildChoices(MENU.execArroz, MENU.execFeijao);
+  document.getElementById('list-entradas').innerHTML   = MENU.entradas.map(buildEntrada).join('');
+  document.getElementById('list-omelete').innerHTML    = MENU.omelete.map(buildOmelete).join('');
+  document.getElementById('list-sobremesas').innerHTML = MENU.sobremesas.map(buildOmelete).join('');
+}
+
+/* ════════════════════════════════════
+   GOURMET INTERAÇÕES
+════════════════════════════════════ */
+function selectSize(id) {
+  gState.sizeId = id;
+  document.querySelectorAll('.size-card').forEach(c => {
+    c.classList.toggle('selected', c.dataset.size === id);
+  });
+  updateTotal();
+}
+
+function toggleItem(id) {
+  const el = document.querySelector(`.gourmet-item[data-item="${id}"]`);
+  if (gState.checked.has(id)) {
+    gState.checked.delete(id);
+    el.classList.remove('checked');
+  } else {
+    gState.checked.add(id);
+    el.classList.add('checked');
+  }
+  updateTotal();
+}
+
+function updateTotal() {
+  const totalEl   = document.getElementById('gourmet-total');
+  const priceEl   = document.getElementById('gt-price');
+  const itemsEl   = document.getElementById('gt-items');
+  const hintEl    = document.getElementById('gourmet-hint');
+
+  if (!gState.sizeId) {
+    totalEl.classList.remove('visible');
+    if (hintEl) hintEl.style.display = 'block';
+    return;
+  }
+
+  if (hintEl) hintEl.style.display = 'none';
+
+  const sizeData = MENU.gourmtSizes.find(s => s.id === gState.sizeId);
+  let total = sizeData.base;
+  const selectedNames = [];
+
+  MENU.gourmtItems.forEach(item => {
+    if (gState.checked.has(item.id)) {
+      total += item.extra;
+      selectedNames.push(item.name.split(' ')[0]);
+    }
+  });
+
+  priceEl.textContent = total.toFixed(2).replace('.',',');
+  itemsEl.textContent = selectedNames.length
+    ? selectedNames.join(', ')
+    : 'Nenhum item selecionado';
+
+  totalEl.classList.add('visible');
+}
+
+/* ════════════════════════════════════
+   NAV
+════════════════════════════════════ */
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = btn.dataset.section;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(target).classList.add('active');
+    window.scrollTo({ top: document.getElementById('menu-nav').offsetTop - 1, behavior: 'smooth' });
+    setTimeout(observeReveal, 80);
+  });
+});
+
+function scrollToMenu() {
+  document.getElementById('menu-nav').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ════════════════════════════════════
+   REVEAL
+════════════════════════════════════ */
+function observeReveal() {
+  const items = document.querySelectorAll('.reveal:not(.visible)');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  items.forEach(el => obs.observe(el));
+}
+
+/* ════════════════════════════════════
+   INIT + AJAX daily highlight
+════════════════════════════════════ */
+window.addEventListener('load', () => {
+  populate();
+  fetchDailyHighlight().then(msg => { if (msg) showToast(msg); });
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('gone');
+    observeReveal();
+  }, 1300);
+});
+
+async function fetchDailyHighlight() {
+  await new Promise(r => setTimeout(r, 2500));
+  const days = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const today = days[new Date().getDay()];
+  const specials = {
+    'Sexta':   'Feijoada Premium disponível hoje — reserve sua mesa',
+    'Sábado':  'Feijoada Premium disponível hoje — reserve sua mesa',
+    'Domingo': 'Feijoada Gourmet — monte a sua edição especial'
+  };
+  return specials[today] || null;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 5000);
+}
+</script>
+</body>
+</html>
